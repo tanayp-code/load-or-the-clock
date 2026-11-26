@@ -1,0 +1,5 @@
+# Trust check S on the published model (Lee et al. 2026 re-implementation), local RTX 3050, single seed (new experiment,
+# not pooled with the Kaggle runs): their protocol (stratified 10-fold over windows, ternary self-report) with the labels
+# permuted among each driver's blocks, and the same run with the true labels for a same-hardware comparison.
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport --norm train --split window --n_folds 10 --strat --seeds 0 --shuffle_blocks 0 --tag L_lee_self3_cv10_shuf0
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport --norm train --split window --n_folds 10 --strat --seeds 0 --tag L_lee_self3_cv10_seed0

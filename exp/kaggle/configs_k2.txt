@@ -1,0 +1,7 @@
+# Lee et al. 2026 re-implementation on CL-Drive objective load: does rest anchoring transfer to a published architecture?
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft 1,3,6,18 --ft_mode head,proto,full --label objective --norm train --tag K_obj_train
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft 1,3,6,18 --ft_mode head,proto,full --label objective --norm rest --tag K_obj_rest
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label objective --norm session --tag K_obj_session
+# stronger labelled calibration (prototype, full fine-tuning) for our transformer; same configs/seeds as A_train_base, A_rest_base
+--norm train --model base --ft 1,3,6,18 --ft_mode head,proto,full --tag A2_train_base
+--norm rest --model base --ft 1,3,6,18 --ft_mode head,proto,full --tag A2_rest_base

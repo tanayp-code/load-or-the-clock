@@ -1,0 +1,4 @@
+--norm rest --model base --folds 1030,1544,1717 --ft 1,3,6,18 --tag pilot_rest_base
+--norm rest --model both --jitter --folds 1030,1544,1717 --ft 1,3,6,18 --tag pilot_rest_both_j
+--norm rest --model anchor --folds 1030,1544,1717 --ft 1,3,6,18 --tag pilot_rest_anchor
+--norm train --model base --folds 1030,1544,1717 --ft 1,3,6,18 --adabn --tag pilot_train_base

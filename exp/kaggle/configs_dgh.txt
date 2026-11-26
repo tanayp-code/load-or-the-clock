@@ -1,0 +1,22 @@
+--norm rest --model base --budget 1 --tag D_rest_base_b1
+--norm rest --model base --budget 3 --tag D_rest_base_b3
+--norm rest --model base --budget 6 --tag D_rest_base_b6
+--norm rest --model both --jitter --budget 1 --tag D_rest_both_j_b1
+--norm rest --model both --jitter --budget 3 --tag D_rest_both_j_b3
+--norm rest --model both --jitter --budget 6 --tag D_rest_both_j_b6
+--data drivedb_rest_windows.npz --mods ecg,emg,eda,resp --n_val 2 --aux 1 --ft 1,3,6 --norm train --model base --adabn --tag G_train_base
+--data drivedb_rest_windows.npz --mods ecg,emg,eda,resp --n_val 2 --aux 1 --ft 1,3,6 --norm rest --model base --adabn --tag G_rest_base
+--data drivedb_rest_windows.npz --mods ecg,emg,eda,resp --n_val 2 --aux 1 --ft 1,3,6 --norm rest --model anchor --tag G_rest_anchor
+--data drivedb_rest_windows.npz --mods ecg,emg,eda,resp --n_val 2 --aux 1 --ft 1,3,6 --norm rest --model film --tag G_rest_film
+--data drivedb_rest_windows.npz --mods ecg,emg,eda,resp --n_val 2 --aux 1 --ft 1,3,6 --norm rest --model both --jitter --tag G_rest_both_j
+--data drivedb_rest_windows.npz --mods ecg,emg,eda,resp --n_val 2 --aux 1 --ft 1,3,6 --norm rest --model bcm --tag G_rest_bcm
+--data drivedb_rest_windows.npz --mods ecg,emg,eda,resp --n_val 2 --aux 1 --ft 1,3,6 --norm session --model base --tag G_session_base
+--data drivedb_rest_windows.npz --mods ecg,emg,eda,resp --n_val 2 --aux 1 --ft 1,3,6 --norm calm --model base --tag G_calm_base
+--data wesad_rest_windows.npz --mods ecg,eda,emg,resp,temp --n_val 3 --aux 0 --ft 1,3,6 --norm train --model base --adabn --tag H_train_base
+--data wesad_rest_windows.npz --mods ecg,eda,emg,resp,temp --n_val 3 --aux 0 --ft 1,3,6 --norm rest --model base --adabn --tag H_rest_base
+--data wesad_rest_windows.npz --mods ecg,eda,emg,resp,temp --n_val 3 --aux 0 --ft 1,3,6 --norm rest --model anchor --tag H_rest_anchor
+--data wesad_rest_windows.npz --mods ecg,eda,emg,resp,temp --n_val 3 --aux 0 --ft 1,3,6 --norm rest --model film --tag H_rest_film
+--data wesad_rest_windows.npz --mods ecg,eda,emg,resp,temp --n_val 3 --aux 0 --ft 1,3,6 --norm rest --model both --jitter --tag H_rest_both_j
+--data wesad_rest_windows.npz --mods ecg,eda,emg,resp,temp --n_val 3 --aux 0 --ft 1,3,6 --norm rest --model bcm --tag H_rest_bcm
+--data wesad_rest_windows.npz --mods ecg,eda,emg,resp,temp --n_val 3 --aux 0 --ft 1,3,6 --norm session --model base --tag H_session_base
+--data wesad_rest_windows.npz --mods ecg,eda,emg,resp,temp --n_val 3 --aux 0 --ft 1,3,6 --norm calm --model base --tag H_calm_base

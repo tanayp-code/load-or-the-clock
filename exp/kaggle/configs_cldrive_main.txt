@@ -1,0 +1,34 @@
+# A. 12 channels, objective labels
+--norm train --model base --adabn --tag A_train_base
+--norm rest --model base --adabn --tag A_rest_base
+--norm rest --model base --jitter --tag A_rest_base_j
+--norm rest --model anchor --tag A_rest_anchor
+--norm rest --model film --tag A_rest_film
+--norm rest --model both --tag A_rest_both
+--norm rest --model both --jitter --tag A_rest_both_j
+--norm scenario --model base --tag A_scenario_base
+--norm session --model base --tag A_session_base
+--norm calm --model base --tag A_calm_base
+# B. no gaze (ECG+EDA+EEG)
+--mods ecg,eda,eeg --norm train --model base --tag B_train_base
+--mods ecg,eda,eeg --norm rest --model base --tag B_rest_base
+--mods ecg,eda,eeg --norm rest --model anchor --tag B_rest_anchor
+--mods ecg,eda,eeg --norm rest --model film --tag B_rest_film
+--mods ecg,eda,eeg --norm rest --model both --jitter --tag B_rest_both_j
+# C. wearable (ECG+EDA)
+--mods ecg,eda --norm train --model base --tag C_train_base
+--mods ecg,eda --norm rest --model base --tag C_rest_base
+--mods ecg,eda --norm rest --model anchor --tag C_rest_anchor
+--mods ecg,eda --norm rest --model film --tag C_rest_film
+--mods ecg,eda --norm rest --model both --jitter --tag C_rest_both_j
+# D. calibration-rest budget (12 channels): 1, 3, 6 windows = 10, 30, 60 s
+--norm rest --model base --budget 1 --tag D_rest_base_b1
+--norm rest --model base --budget 3 --tag D_rest_base_b3
+--norm rest --model base --budget 6 --tag D_rest_base_b6
+--norm rest --model both --jitter --budget 1 --tag D_rest_both_j_b1
+--norm rest --model both --jitter --budget 3 --tag D_rest_both_j_b3
+--norm rest --model both --jitter --budget 6 --tag D_rest_both_j_b6
+# E. self-report labels (12 channels)
+--label selfreport --norm train --model base --tag E_train_base
+--label selfreport --norm rest --model base --tag E_rest_base
+--label selfreport --norm rest --model both --jitter --tag E_rest_both_j

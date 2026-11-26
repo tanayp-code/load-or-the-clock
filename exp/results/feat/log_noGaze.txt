@@ -1,0 +1,17 @@
+cldrive: task (3096, 92) rest (1810, 92) features in 6s; nan frac 0.010
+  loso    train     lr   acc  51.7 f1  46.2 floor  36.6 | 13s
+  loso    train     rf   acc  56.4 f1  51.9 floor  36.6 | 40s
+  loso    train     hgb  acc  50.7 f1  43.9 floor  36.6 | 76s
+  loso    rest      lr   acc  57.8 f1  54.0 floor  36.6 | 81s
+  loso    rest      rf   acc  67.5 f1  64.0 floor  36.6 | 108s
+  loso    rest      hgb  acc  65.8 f1  62.4 floor  36.6 | 144s
+  loso    session   lr   acc  59.1 f1  57.6 floor  36.6 | 150s
+  loso    session   rf   acc  57.4 f1  55.6 floor  36.6 | 177s
+  loso    session   hgb  acc  56.7 f1  54.6 floor  36.6 | 213s
+  lr rest vs train: +6.1 pp, improved 14/21, p=0.0400
+  lr session vs train: +7.4 pp, improved 15/21, p=0.0033
+  rf rest vs train: +11.1 pp, improved 16/21, p=0.0009
+  rf session vs train: +1.0 pp, improved 13/21, p=0.2812
+  hgb rest vs train: +15.2 pp, improved 18/21, p=0.0003
+  hgb session vs train: +6.0 pp, improved 14/21, p=0.0701
+total 213 s

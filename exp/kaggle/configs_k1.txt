@@ -1,0 +1,7 @@
+# Lee et al. 2026 re-implementation (their filters, recipe, EEG+ECG+EDA) on CL-Drive self-reported load.
+# Their protocols: stratified 10-fold CV over windows; LOSO (validation not stated -> oracle/last logged). Ours: LOSO with 3 validation drivers.
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport --norm train --split window --n_folds 10 --strat --tag K_self3_cv10
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport2 --norm train --split window --n_folds 10 --strat --tag K_self2_cv10
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport --norm train --tag K_self3_loso
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport2 --norm train --tag K_self2_loso
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport --norm session --tag K_self3_session

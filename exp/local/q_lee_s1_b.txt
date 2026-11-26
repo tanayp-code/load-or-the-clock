@@ -1,0 +1,1 @@
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --model base --label objective --norm rest --cb --clock_tests --seeds 1 --tag L_lee_z_cb_s1

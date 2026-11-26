@@ -1,0 +1,5 @@
+# 2026-11-16 night (local RTX 3050): the published model (Lee et al. 2026 re-implementation) and our transformer -- clock-only twin (drift_only), clock tests (scramble/rest), and virtual counterbalancing on raw signals (--cb)
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --model base --label objective --norm rest --clock_tests --seeds 0 --tag L_lee_z_s0
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --model base --label objective --norm rest --cb --clock_tests --seeds 0 --tag L_lee_z_cb_s0
+--norm rest --model base --ft '' --clock_tests --seeds 0 --tag L_tf_z_s0
+--norm rest --model base --ft '' --cb --clock_tests --seeds 0 --tag L_tf_z_cb_s0

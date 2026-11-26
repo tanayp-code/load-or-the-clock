@@ -1,0 +1,277 @@
+# Robustness tests of virtual counterbalancing, 2026-11-16 night
+regression check (seed-0 rerun vs reported run): 84 rows, max abs difference 0.00e+00
+
+## CL-Drive, plain vs counterbalanced, 10 seeds  (seeds: [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9)], drivers: 21)
+              M      M_swap      M_flat      R_model     
+           mean  std   mean  std   mean  std    mean  std
+clf arm                                                  
+lr  cb     64.2  1.2   64.3  1.0   66.4  1.2    33.7  0.7
+    plain  65.1  0.6   60.3  0.8   62.8  0.9    38.6  0.7
+rf  cb     71.0  0.5   69.2  0.6   71.5  0.5    33.9  0.7
+    plain  73.7  0.8   64.1  0.7   65.6  0.8    41.5  0.6
+  lr plain  : M 65.1 (above chance 21/21, worst 52.0); scramble loss +4.9 pp (p=0.002, drops for 17); flatten loss +2.4 pp (p=0.170); rest test 38.6 (p vs chance=0.035)
+  lr cb     : M 64.2 (above chance 21/21, worst 50.1); scramble loss -0.1 pp (p=0.495, drops for 9); flatten loss -2.2 pp (p=0.042); rest test 33.7 (p vs chance=0.973)
+  lr cb vs plain: M -0.9 pp (p=0.517, higher for 10); scrambled M +4.1 pp (p=0.010, higher for 14)
+  rf plain  : M 73.7 (above chance 21/21, worst 52.7); scramble loss +9.6 pp (p=0.000, drops for 21); flatten loss +8.1 pp (p=0.000); rest test 41.5 (p vs chance=0.004)
+  rf cb     : M 71.0 (above chance 21/21, worst 37.7); scramble loss +1.8 pp (p=0.046, drops for 14); flatten loss -0.5 pp (p=0.374); rest test 33.9 (p vs chance=0.785)
+  rf cb vs plain: M -2.7 pp (p=0.103, higher for 7); scrambled M +5.2 pp (p=0.001, higher for 18)
+
+## CL-Drive placebo (same seeds as plain/cb)  (seeds: [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4)], drivers: 21)
+                M      M_swap      M_flat      R_model     
+             mean  std   mean  std   mean  std    mean  std
+clf arm                                                    
+lr  cb       63.8  1.2   64.0  1.2   66.1  1.6    33.7  0.9
+    placebo  64.9  1.2   60.3  1.2   62.8  1.0    37.5  0.9
+    plain    64.9  0.6   59.8  0.7   62.8  1.4    38.8  0.5
+rf  cb       70.9  0.5   69.0  0.4   71.6  0.4    33.8  1.0
+    placebo  71.7  0.5   62.7  0.5   69.4  0.4    40.6  1.0
+    plain    73.5  0.8   64.0  0.7   65.7  0.4    41.3  0.7
+  lr plain  : M 64.9 (above chance 21/21, worst 50.9); scramble loss +5.1 pp (p=0.002, drops for 17); flatten loss +2.1 pp (p=0.237); rest test 38.8 (p vs chance=0.029)
+  lr cb     : M 63.8 (above chance 21/21, worst 49.5); scramble loss -0.1 pp (p=0.517, drops for 9); flatten loss -2.3 pp (p=0.035); rest test 33.7 (p vs chance=0.892)
+  lr placebo: M 64.9 (above chance 21/21, worst 51.5); scramble loss +4.7 pp (p=0.005, drops for 16); flatten loss +2.1 pp (p=0.257); rest test 37.5 (p vs chance=0.103)
+  lr cb vs plain: M -1.0 pp (p=0.355, higher for 10); scrambled M +4.2 pp (p=0.014, higher for 15)
+  lr placebo vs plain: M +0.1 pp (p=0.433, higher for 12); scrambled M +0.5 pp (p=0.838, higher for 12)
+  rf plain  : M 73.5 (above chance 21/21, worst 52.6); scramble loss +9.5 pp (p=0.000, drops for 21); flatten loss +7.8 pp (p=0.000); rest test 41.3 (p vs chance=0.006)
+  rf cb     : M 70.9 (above chance 21/21, worst 37.3); scramble loss +1.9 pp (p=0.031, drops for 15); flatten loss -0.7 pp (p=0.391); rest test 33.8 (p vs chance=0.733)
+  rf placebo: M 71.7 (above chance 21/21, worst 54.0); scramble loss +9.0 pp (p=0.000, drops for 20); flatten loss +2.2 pp (p=0.111); rest test 40.6 (p vs chance=0.003)
+  rf cb vs plain: M -2.6 pp (p=0.082, higher for 7); scrambled M +5.0 pp (p=0.002, higher for 17)
+  rf placebo vs plain: M -1.9 pp (p=0.065, higher for 7); scrambled M -1.4 pp (p=0.257, higher for 10)
+
+## CL-Drive, gradient boosting  (seeds: [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4)], drivers: 21)
+              M      M_swap      M_flat      R_model     
+           mean  std   mean  std   mean  std    mean  std
+clf arm                                                  
+hgb cb     70.7  1.0   69.6  0.7   71.3  1.1    36.9  0.7
+    plain  72.5  1.2   60.7  0.9   61.7  1.0    46.3  1.1
+  hgb plain  : M 72.5 (above chance 21/21, worst 52.1); scramble loss +11.8 pp (p=0.000, drops for 20); flatten loss +10.8 pp (p=0.000); rest test 46.3 (p vs chance=0.000)
+  hgb cb     : M 70.7 (above chance 21/21, worst 55.3); scramble loss +1.1 pp (p=0.063, drops for 13); flatten loss -0.7 pp (p=0.532); rest test 36.9 (p vs chance=0.042)
+  hgb cb vs plain: M -1.8 pp (p=0.119, higher for 9); scrambled M +8.9 pp (p=0.000, higher for 19)
+
+## CL-Drive setting: 1 copy (variant) vs default 3 smoothed copies (cb), same seeds  (seeds: [np.int64(0), np.int64(1), np.int64(2)], drivers: 21)
+                M      M_swap      M_flat      R_model     
+             mean  std   mean  std   mean  std    mean  std
+clf arm                                                    
+lr  cb       63.5  1.6   63.7  1.5   65.7  1.8    33.3  1.0
+    plain    64.7  0.7   59.6  0.7   62.1  1.1    38.5  0.2
+    variant  64.5  1.8   64.4  1.4   66.5  1.6    33.4  0.9
+rf  cb       70.7  0.4   69.0  0.4   71.4  0.4    34.0  1.3
+    plain    73.6  1.0   64.3  0.5   66.0  0.2    41.6  0.7
+    variant  70.3  0.1   68.7  0.5   71.1  0.3    33.8  0.6
+  lr plain  : M 64.7 (above chance 21/21, worst 48.4); scramble loss +5.1 pp (p=0.002, drops for 17); flatten loss +2.6 pp (p=0.128); rest test 38.5 (p vs chance=0.055)
+  lr cb     : M 63.5 (above chance 21/21, worst 49.2); scramble loss -0.2 pp (p=0.633, drops for 11); flatten loss -2.2 pp (p=0.042); rest test 33.3 (p vs chance=0.838)
+  lr variant: M 64.5 (above chance 21/21, worst 49.4); scramble loss +0.1 pp (p=0.973, drops for 11); flatten loss -1.9 pp (p=0.114); rest test 33.4 (p vs chance=0.946)
+  lr cb vs plain: M -1.2 pp (p=0.433, higher for 11); scrambled M +4.1 pp (p=0.011, higher for 14)
+  lr variant vs plain: M -0.2 pp (p=0.754, higher for 11); scrambled M +4.8 pp (p=0.002, higher for 14)
+  rf plain  : M 73.6 (above chance 21/21, worst 52.9); scramble loss +9.2 pp (p=0.000, drops for 21); flatten loss +7.6 pp (p=0.000); rest test 41.6 (p vs chance=0.004)
+  rf cb     : M 70.7 (above chance 21/21, worst 35.6); scramble loss +1.7 pp (p=0.035, drops for 16); flatten loss -0.7 pp (p=0.444); rest test 34.0 (p vs chance=0.539)
+  rf variant: M 70.3 (above chance 21/21, worst 36.4); scramble loss +1.6 pp (p=0.103, drops for 12); flatten loss -0.8 pp (p=0.289); rest test 33.8 (p vs chance=0.539)
+  rf cb vs plain: M -2.9 pp (p=0.073, higher for 8); scrambled M +4.7 pp (p=0.002, higher for 17)
+  rf variant vs plain: M -3.3 pp (p=0.054, higher for 9); scrambled M +4.4 pp (p=0.006, higher for 15)
+
+## CL-Drive setting: 10 copies (variant) vs default 3 smoothed copies (cb), same seeds  (seeds: [np.int64(0), np.int64(1), np.int64(2)], drivers: 21)
+                M      M_swap      M_flat      R_model     
+             mean  std   mean  std   mean  std    mean  std
+clf arm                                                    
+lr  cb       63.5  1.6   63.7  1.5   65.7  1.8    33.3  1.0
+    plain    64.7  0.7   59.6  0.7   62.1  1.1    38.5  0.2
+    variant  62.9  1.6   63.4  0.9   65.1  1.3    33.2  1.1
+rf  cb       70.7  0.4   69.0  0.4   71.4  0.4    34.0  1.3
+    plain    73.6  1.0   64.3  0.5   66.0  0.2    41.6  0.7
+    variant  70.4  0.3   69.0  0.7   71.7  0.8    34.5  1.2
+  lr plain  : M 64.7 (above chance 21/21, worst 48.4); scramble loss +5.1 pp (p=0.002, drops for 17); flatten loss +2.6 pp (p=0.128); rest test 38.5 (p vs chance=0.055)
+  lr cb     : M 63.5 (above chance 21/21, worst 49.2); scramble loss -0.2 pp (p=0.633, drops for 11); flatten loss -2.2 pp (p=0.042); rest test 33.3 (p vs chance=0.838)
+  lr variant: M 62.9 (above chance 21/21, worst 50.6); scramble loss -0.5 pp (p=0.393, drops for 10); flatten loss -2.2 pp (p=0.062); rest test 33.2 (p vs chance=0.708)
+  lr cb vs plain: M -1.2 pp (p=0.433, higher for 11); scrambled M +4.1 pp (p=0.011, higher for 14)
+  lr variant vs plain: M -1.8 pp (p=0.232, higher for 9); scrambled M +3.8 pp (p=0.029, higher for 15)
+  rf plain  : M 73.6 (above chance 21/21, worst 52.9); scramble loss +9.2 pp (p=0.000, drops for 21); flatten loss +7.6 pp (p=0.000); rest test 41.6 (p vs chance=0.004)
+  rf cb     : M 70.7 (above chance 21/21, worst 35.6); scramble loss +1.7 pp (p=0.035, drops for 16); flatten loss -0.7 pp (p=0.444); rest test 34.0 (p vs chance=0.539)
+  rf variant: M 70.4 (above chance 21/21, worst 37.9); scramble loss +1.4 pp (p=0.119, drops for 13); flatten loss -1.3 pp (p=0.140); rest test 34.5 (p vs chance=0.452)
+  rf cb vs plain: M -2.9 pp (p=0.073, higher for 8); scrambled M +4.7 pp (p=0.002, higher for 17)
+  rf variant vs plain: M -3.2 pp (p=0.065, higher for 8); scrambled M +4.7 pp (p=0.001, higher for 17)
+
+## CL-Drive setting: unsmoothed rest means (variant) vs default 3 smoothed copies (cb), same seeds  (seeds: [np.int64(0), np.int64(1), np.int64(2)], drivers: 21)
+                M      M_swap      M_flat      R_model     
+             mean  std   mean  std   mean  std    mean  std
+clf arm                                                    
+lr  cb       63.5  1.6   63.7  1.5   65.7  1.8    33.3  1.0
+    plain    64.7  0.7   59.6  0.7   62.1  1.1    38.5  0.2
+    variant  64.8  0.5   62.8  0.6   64.8  0.9    33.4  0.3
+rf  cb       70.7  0.4   69.0  0.4   71.4  0.4    34.0  1.3
+    plain    73.6  1.0   64.3  0.5   66.0  0.2    41.6  0.7
+    variant  70.5  0.6   66.4  0.7   69.2  0.4    34.3  0.4
+  lr plain  : M 64.7 (above chance 21/21, worst 48.4); scramble loss +5.1 pp (p=0.002, drops for 17); flatten loss +2.6 pp (p=0.128); rest test 38.5 (p vs chance=0.055)
+  lr cb     : M 63.5 (above chance 21/21, worst 49.2); scramble loss -0.2 pp (p=0.633, drops for 11); flatten loss -2.2 pp (p=0.042); rest test 33.3 (p vs chance=0.838)
+  lr variant: M 64.8 (above chance 21/21, worst 49.0); scramble loss +2.1 pp (p=0.017, drops for 16); flatten loss +0.1 pp (p=0.590); rest test 33.4 (p vs chance=0.785)
+  lr cb vs plain: M -1.2 pp (p=0.433, higher for 11); scrambled M +4.1 pp (p=0.011, higher for 14)
+  lr variant vs plain: M +0.1 pp (p=0.848, higher for 11); scrambled M +3.2 pp (p=0.035, higher for 15)
+  rf plain  : M 73.6 (above chance 21/21, worst 52.9); scramble loss +9.2 pp (p=0.000, drops for 21); flatten loss +7.6 pp (p=0.000); rest test 41.6 (p vs chance=0.004)
+  rf cb     : M 70.7 (above chance 21/21, worst 35.6); scramble loss +1.7 pp (p=0.035, drops for 16); flatten loss -0.7 pp (p=0.444); rest test 34.0 (p vs chance=0.539)
+  rf variant: M 70.5 (above chance 21/21, worst 36.4); scramble loss +4.1 pp (p=0.000, drops for 19); flatten loss +1.3 pp (p=0.119); rest test 34.3 (p vs chance=0.495)
+  rf cb vs plain: M -2.9 pp (p=0.073, higher for 8); scrambled M +4.7 pp (p=0.002, higher for 17)
+  rf variant vs plain: M -3.1 pp (p=0.055, higher for 6); scrambled M +2.1 pp (p=0.092, higher for 14)
+
+## CL-Drive setting: originals kept (variant) vs default 3 smoothed copies (cb), same seeds  (seeds: [np.int64(0), np.int64(1), np.int64(2)], drivers: 21)
+                M      M_swap      M_flat      R_model     
+             mean  std   mean  std   mean  std    mean  std
+clf arm                                                    
+lr  cb       63.5  1.6   63.7  1.5   65.7  1.8    33.3  1.0
+    plain    64.7  0.7   59.6  0.7   62.1  1.1    38.5  0.2
+    variant  64.7  1.5   63.8  1.1   66.1  1.3    34.3  0.9
+rf  cb       70.7  0.4   69.0  0.4   71.4  0.4    34.0  1.3
+    plain    73.6  1.0   64.3  0.5   66.0  0.2    41.6  0.7
+    variant  72.3  0.3   69.0  0.3   71.6  0.3    35.0  0.4
+  lr plain  : M 64.7 (above chance 21/21, worst 48.4); scramble loss +5.1 pp (p=0.002, drops for 17); flatten loss +2.6 pp (p=0.128); rest test 38.5 (p vs chance=0.055)
+  lr cb     : M 63.5 (above chance 21/21, worst 49.2); scramble loss -0.2 pp (p=0.633, drops for 11); flatten loss -2.2 pp (p=0.042); rest test 33.3 (p vs chance=0.838)
+  lr variant: M 64.7 (above chance 21/21, worst 50.0); scramble loss +0.9 pp (p=0.651, drops for 12); flatten loss -1.3 pp (p=0.229); rest test 34.3 (p vs chance=0.658)
+  lr cb vs plain: M -1.2 pp (p=0.433, higher for 11); scrambled M +4.1 pp (p=0.011, higher for 14)
+  lr variant vs plain: M +0.0 pp (p=0.986, higher for 12); scrambled M +4.2 pp (p=0.004, higher for 16)
+  rf plain  : M 73.6 (above chance 21/21, worst 52.9); scramble loss +9.2 pp (p=0.000, drops for 21); flatten loss +7.6 pp (p=0.000); rest test 41.6 (p vs chance=0.004)
+  rf cb     : M 70.7 (above chance 21/21, worst 35.6); scramble loss +1.7 pp (p=0.035, drops for 16); flatten loss -0.7 pp (p=0.444); rest test 34.0 (p vs chance=0.539)
+  rf variant: M 72.3 (above chance 21/21, worst 40.5); scramble loss +3.4 pp (p=0.000, drops for 18); flatten loss +0.8 pp (p=0.332); rest test 35.0 (p vs chance=0.157)
+  rf cb vs plain: M -2.9 pp (p=0.073, higher for 8); scrambled M +4.7 pp (p=0.002, higher for 17)
+  rf variant vs plain: M -1.2 pp (p=0.348, higher for 9); scrambled M +4.6 pp (p=0.001, higher for 16)
+
+## COG-BCI planted labels, plain vs counterbalanced  (seeds: [np.int64(0), np.int64(1), np.int64(2)], drivers: 29)
+              M      M_swap      M_flat      R_model     
+           mean  std   mean  std   mean  std    mean  std
+clf arm                                                  
+lr  cb     32.7  0.3   32.1  0.3   31.5  0.4    35.3  2.5
+    plain  37.3  0.0   33.5  0.2   33.9  0.5    42.6  1.1
+rf  cb     34.3  0.7   34.2  0.2   33.1  0.4    38.3  0.0
+    plain  38.3  0.2   34.5  0.2   33.4  0.2    36.7  1.0
+  lr plain  : M 37.3 (above chance 20/29, worst 20.4); scramble loss +3.8 pp (p=0.000, drops for 24); flatten loss +3.4 pp (p=0.002); rest test 42.6 (p vs chance=0.000)
+  lr cb     : M 32.7 (above chance 14/29, worst 21.3); scramble loss +0.5 pp (p=0.442, drops for 16); flatten loss +1.2 pp (p=0.137); rest test 35.3 (p vs chance=0.393)
+  lr cb vs plain: M -4.6 pp (p=0.002, higher for 8); scrambled M -1.3 pp (p=0.143, higher for 11)
+  rf plain  : M 38.3 (above chance 20/29, worst 23.6); scramble loss +3.9 pp (p=0.000, drops for 26); flatten loss +4.9 pp (p=0.000); rest test 36.7 (p vs chance=0.146)
+  rf cb     : M 34.3 (above chance 17/29, worst 21.9); scramble loss +0.1 pp (p=0.481, drops for 19); flatten loss +1.2 pp (p=0.110); rest test 38.3 (p vs chance=0.004)
+  rf cb vs plain: M -4.1 pp (p=0.003, higher for 8); scrambled M -0.3 pp (p=0.536, higher for 14)
+
+## COG-BCI planted labels, placebo  (seeds: [np.int64(0), np.int64(1), np.int64(2)], drivers: 29)
+                M      M_swap      M_flat      R_model     
+             mean  std   mean  std   mean  std    mean  std
+clf arm                                                    
+lr  cb       32.7  0.3   32.1  0.3   31.5  0.4    35.3  2.5
+    placebo  37.1  0.7   33.5  0.5   33.8  0.4    43.0  0.5
+    plain    37.3  0.0   33.5  0.2   33.9  0.5    42.6  1.1
+rf  cb       34.3  0.7   34.2  0.2   33.1  0.4    38.3  0.0
+    placebo  38.3  0.6   35.1  0.7   35.0  0.1    41.7  0.8
+    plain    38.3  0.2   34.5  0.2   33.4  0.2    36.7  1.0
+  lr plain  : M 37.3 (above chance 20/29, worst 20.4); scramble loss +3.8 pp (p=0.000, drops for 24); flatten loss +3.4 pp (p=0.002); rest test 42.6 (p vs chance=0.000)
+  lr cb     : M 32.7 (above chance 14/29, worst 21.3); scramble loss +0.5 pp (p=0.442, drops for 16); flatten loss +1.2 pp (p=0.137); rest test 35.3 (p vs chance=0.393)
+  lr placebo: M 37.1 (above chance 20/29, worst 24.0); scramble loss +3.7 pp (p=0.000, drops for 27); flatten loss +3.4 pp (p=0.000); rest test 43.0 (p vs chance=0.000)
+  lr cb vs plain: M -4.6 pp (p=0.002, higher for 8); scrambled M -1.3 pp (p=0.143, higher for 11)
+  lr placebo vs plain: M -0.2 pp (p=0.940, higher for 16); scrambled M -0.0 pp (p=0.721, higher for 14)
+  rf plain  : M 38.3 (above chance 20/29, worst 23.6); scramble loss +3.9 pp (p=0.000, drops for 26); flatten loss +4.9 pp (p=0.000); rest test 36.7 (p vs chance=0.146)
+  rf cb     : M 34.3 (above chance 17/29, worst 21.9); scramble loss +0.1 pp (p=0.481, drops for 19); flatten loss +1.2 pp (p=0.110); rest test 38.3 (p vs chance=0.004)
+  rf placebo: M 38.3 (above chance 19/29, worst 26.4); scramble loss +3.2 pp (p=0.000, drops for 24); flatten loss +3.4 pp (p=0.001); rest test 41.7 (p vs chance=0.000)
+  rf cb vs plain: M -4.1 pp (p=0.003, higher for 8); scrambled M -0.3 pp (p=0.536, higher for 14)
+  rf placebo vs plain: M +0.0 pp (p=0.658, higher for 18); scrambled M +0.6 pp (p=0.230, higher for 19)
+
+## COG-BCI planted labels, copies may also take the start/end drift (variant) vs default (cb)  (seeds: [np.int64(0)], drivers: 29)
+                M     M_swap     M_flat     R_model    
+             mean std   mean std   mean std    mean std
+clf arm                                                
+lr  cb       32.4 NaN   31.9 NaN   31.1 NaN    37.6 NaN
+    plain    37.3 NaN   33.2 NaN   34.6 NaN    43.9 NaN
+    variant  32.8 NaN   32.2 NaN   31.8 NaN    37.5 NaN
+rf  cb       35.0 NaN   34.1 NaN   33.5 NaN    38.3 NaN
+    plain    38.5 NaN   34.6 NaN   33.7 NaN    37.5 NaN
+    variant  35.2 NaN   34.4 NaN   33.9 NaN    39.1 NaN
+  lr plain  : M 37.3 (above chance 19/29, worst 18.9); scramble loss +4.0 pp (p=0.000, drops for 24); flatten loss +2.7 pp (p=0.018); rest test 43.9 (p vs chance=0.000)
+  lr cb     : M 32.4 (above chance 14/29, worst 21.4); scramble loss +0.5 pp (p=0.517, drops for 16); flatten loss +1.3 pp (p=0.106); rest test 37.6 (p vs chance=0.279)
+  lr variant: M 32.8 (above chance 15/29, worst 20.6); scramble loss +0.6 pp (p=0.574, drops for 14); flatten loss +1.0 pp (p=0.322); rest test 37.5 (p vs chance=0.247)
+  lr cb vs plain: M -4.9 pp (p=0.002, higher for 8); scrambled M -1.3 pp (p=0.331, higher for 15)
+  lr variant vs plain: M -4.5 pp (p=0.002, higher for 7); scrambled M -1.1 pp (p=0.381, higher for 15)
+  rf plain  : M 38.5 (above chance 19/29, worst 24.1); scramble loss +3.9 pp (p=0.000, drops for 23); flatten loss +4.9 pp (p=0.001); rest test 37.5 (p vs chance=0.049)
+  rf cb     : M 35.0 (above chance 19/29, worst 21.4); scramble loss +0.8 pp (p=0.082, drops for 20); flatten loss +1.5 pp (p=0.068); rest test 38.3 (p vs chance=0.003)
+  rf variant: M 35.2 (above chance 18/29, worst 22.6); scramble loss +0.7 pp (p=0.170, drops for 19); flatten loss +1.3 pp (p=0.112); rest test 39.1 (p vs chance=0.002)
+  rf cb vs plain: M -3.6 pp (p=0.010, higher for 9); scrambled M -0.5 pp (p=0.489, higher for 13)
+  rf variant vs plain: M -3.4 pp (p=0.025, higher for 8); scrambled M -0.2 pp (p=0.854, higher for 15)
+
+## COG-BCI true labels, plain vs counterbalanced  (seeds: [np.int64(0), np.int64(1), np.int64(2)], drivers: 29)
+              M      M_swap      M_flat      R_model     
+           mean  std   mean  std   mean  std    mean  std
+clf arm                                                  
+lr  cb     44.3  0.6   44.6  0.6   43.6  0.5    34.0  1.0
+    plain  44.6  0.8   43.9  0.7   43.2  0.6    35.9  0.6
+rf  cb     47.1  2.5   46.2  2.1   45.2  1.6    33.4  1.0
+    plain  46.9  2.4   45.3  1.8   44.0  1.0    34.6  0.4
+  lr plain  : M 44.6 (above chance 27/29, worst 31.1); scramble loss +0.7 pp (p=0.285, drops for 15); flatten loss +1.4 pp (p=0.048); rest test 35.9 (p vs chance=0.070)
+  lr cb     : M 44.3 (above chance 27/29, worst 31.4); scramble loss -0.3 pp (p=0.782, drops for 15); flatten loss +0.7 pp (p=0.424); rest test 34.0 (p vs chance=0.682)
+  lr cb vs plain: M -0.3 pp (p=0.932, higher for 14); scrambled M +0.6 pp (p=0.245, higher for 18)
+  rf plain  : M 46.9 (above chance 25/29, worst 30.2); scramble loss +1.6 pp (p=0.023, drops for 18); flatten loss +2.9 pp (p=0.027); rest test 34.6 (p vs chance=0.449)
+  rf cb     : M 47.1 (above chance 26/29, worst 29.2); scramble loss +0.8 pp (p=0.133, drops for 19); flatten loss +1.8 pp (p=0.043); rest test 33.4 (p vs chance=0.854)
+  rf cb vs plain: M +0.2 pp (p=0.634, higher for 17); scrambled M +0.9 pp (p=0.026, higher for 20)
+
+## Simulation with known answer (152 studies; true clock share = (M0 - 1/3) / (M - 1/3))
+                        n      M     M0  share
+scn   c   clf arm                             
+accel 1.0 lr  cb       16  0.491  0.338  0.000
+              placebo  16  0.555  0.437  0.489
+              plain    16  0.554  0.439  0.500
+          rf  cb       16  0.472  0.334 -0.026
+              placebo  16  0.529  0.428  0.502
+              plain    16  0.536  0.432  0.502
+base  0.5 lr  cb       16  0.533  0.389  0.289
+              placebo  16  0.558  0.434  0.447
+              plain    16  0.557  0.433  0.445
+          rf  cb       16  0.518  0.391  0.319
+              placebo  16  0.534  0.421  0.432
+              plain    16  0.541  0.428  0.447
+      1.0 lr  cb       16  0.492  0.334 -0.022
+              placebo  16  0.558  0.433  0.439
+              plain    16  0.560  0.434  0.442
+          rf  cb       16  0.477  0.336 -0.041
+              placebo  16  0.537  0.418  0.417
+              plain    16  0.546  0.425  0.427
+carry 1.0 lr  cb       16  0.491  0.339 -0.095
+              placebo  16  0.566  0.440  0.468
+              plain    16  0.565  0.440  0.468
+          rf  cb       16  0.479  0.345 -0.004
+              placebo  16  0.543  0.425  0.441
+              plain    16  0.551  0.434  0.471
+heavy 1.0 lr  cb       16  0.528  0.338  0.014
+              placebo  16  0.581  0.435  0.439
+              plain    16  0.581  0.432  0.426
+          rf  cb       16  0.541  0.336  0.007
+              placebo  16  0.592  0.436  0.422
+              plain    16  0.603  0.440  0.423
+rot   1.0 lr  cb       16  0.535  0.400  0.310
+              placebo  16  0.560  0.440  0.467
+              plain    16  0.559  0.436  0.453
+          rf  cb       16  0.513  0.391  0.304
+              placebo  16  0.530  0.424  0.457
+              plain    16  0.542  0.432  0.465
+sat   1.0 lr  cb       16  0.458  0.313 -0.264
+              placebo  16  0.533  0.400  0.334
+              plain    16  0.533  0.400  0.332
+          rf  cb       16  0.447  0.316 -0.273
+              placebo  16  0.508  0.391  0.326
+              plain    16  0.516  0.395  0.338
+small 1.0 lr  cb       16  0.474  0.339 -0.014
+              placebo  16  0.549  0.432  0.461
+              plain    16  0.551  0.433  0.466
+          rf  cb       16  0.456  0.338 -0.032
+              placebo  16  0.523  0.419  0.453
+              plain    16  0.532  0.424  0.470
+walk  1.0 lr  cb       16  0.449  0.329 -0.165
+              placebo  16  0.494  0.408  0.474
+              plain    16  0.495  0.409  0.476
+          rf  cb       16  0.428  0.320 -0.220
+              placebo  16  0.516  0.440  0.616
+              plain    16  0.513  0.439  0.612
+no drift (b = 0): accuracy per arm
+scn   clf  arm    
+base  lr   cb         0.495
+           placebo    0.505
+           plain      0.507
+      rf   cb         0.478
+           placebo    0.479
+           plain      0.492
+
+## The check on CL-Drive (Z) over seeds (validation drivers and model seed)
+         M                           R                           T                       share                     
+      mean    std    min    max   mean    std    min    max   mean    std    min    max   mean    std    min    max
+clf                                                                                                                
+lr   0.651  0.006  0.642  0.661  0.403  0.014  0.377  0.428  0.362  0.015  0.340  0.384  0.088  0.047  0.020  0.158
+rf   0.737  0.008  0.729  0.752  0.498  0.013  0.476  0.517  0.525  0.006  0.515  0.536  0.475  0.020  0.434  0.507

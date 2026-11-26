@@ -1,0 +1,2 @@
+--norm rest --model base --ft '' --clock_tests --seeds 0 --tag L_tf_z_s0
+--norm rest --model base --ft '' --cb --clock_tests --seeds 0 --tag L_tf_z_cb_s0

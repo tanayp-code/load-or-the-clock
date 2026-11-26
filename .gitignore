@@ -1,0 +1,20 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Datasets & large binary artifacts
+data_raw/
+data_built/
+*.npz
+*.npy
+*.pt
+*.onnx
+
+# Large per-fold raw GPU logs/predictions and generated Kaggle job bundles
+exp/results/raw/
+exp/kaggle/job*/
+
+# Generated figures/tables if rebuilt locally
+paper/

@@ -1,0 +1,10 @@
+# Completion of rac-k1/rac-k2 (both stopped at Kaggle's 6-h limit): only the folds that did not finish, same code,
+# data, seeds and per-fold RNG (results per fold do not depend on which other folds run). '__pN' = part of one config.
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport --norm train --folds 1744,1868,1892,1953 --tag K_self3_loso__p2
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport --norm session --folds 1744,1868,1892,1953 --tag K_self3_session__p2
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport2 --norm train --folds 1868,1892,1953 --tag K_self2_loso__p2
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label objective --norm session --folds 1868,1892,1953 --tag K_obj_session__p2
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label objective --norm train --folds 1629,1716,1717,1744 --tag K_obj_train__p2
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label objective --norm train --folds 1868,1892,1953 --tag K_obj_train__p3
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport2 --norm train --split window --n_folds 10 --strat --folds 4,5,6 --tag K_self2_cv10__p2
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport2 --norm train --split window --n_folds 10 --strat --folds 7,8,9 --tag K_self2_cv10__p3

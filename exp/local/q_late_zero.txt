@@ -1,0 +1,2 @@
+# 2026-11-16: as q_late_z.txt, zero calibration
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --seeds 0,1,2 --tag L_train_base_drift_late

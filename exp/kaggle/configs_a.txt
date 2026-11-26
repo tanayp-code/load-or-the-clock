@@ -1,0 +1,13 @@
+--norm train --model base --adabn --tag A_train_base
+--norm rest --model base --adabn --tag A_rest_base
+--norm rest --model base --jitter --tag A_rest_base_j
+--norm rest --model anchor --tag A_rest_anchor
+--norm rest --model film --tag A_rest_film
+--norm rest --model both --tag A_rest_both
+--norm rest --model both --jitter --tag A_rest_both_j
+--norm scenario --model base --tag A_scenario_base
+--norm session --model base --tag A_session_base
+--norm calm --model base --tag A_calm_base
+--norm rest --model bcm --tag A_rest_bcm
+--data cldrive_restonly_all.npz --norm train --model base --ft '' --tag F_restonly_train
+--data cldrive_restonly_l2.npz --norm rest --model base --ft '' --tag F_restonly_rest

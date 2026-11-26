@@ -1,0 +1,5 @@
+--norm train --model base --split window --ft '' --tag L_train_base_window
+--norm train --model base --adabn --tag L_train_base
+--norm train --model base --n_train 4 --ft '' --tag L_train_base_n4
+--norm train --model base --n_train 8 --ft '' --tag L_train_base_n8
+--norm train --model base --n_train 12 --ft '' --tag L_train_base_n12

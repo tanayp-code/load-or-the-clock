@@ -1,0 +1,4 @@
+--norm rest --model base --adabn --tag L_rest_base
+--norm rest --model base --n_train 4 --ft '' --tag L_rest_base_n4
+--norm rest --model base --n_train 8 --ft '' --tag L_rest_base_n8
+--norm rest --model base --n_train 12 --ft '' --tag L_rest_base_n12

@@ -1,0 +1,13 @@
+--mods ecg,eda,eeg --norm train --model base --tag B_train_base
+--mods ecg,eda,eeg --norm rest --model base --tag B_rest_base
+--mods ecg,eda,eeg --norm rest --model anchor --tag B_rest_anchor
+--mods ecg,eda,eeg --norm rest --model film --tag B_rest_film
+--mods ecg,eda,eeg --norm rest --model both --jitter --tag B_rest_both_j
+--mods ecg,eda --norm train --model base --tag C_train_base
+--mods ecg,eda --norm rest --model base --tag C_rest_base
+--mods ecg,eda --norm rest --model anchor --tag C_rest_anchor
+--mods ecg,eda --norm rest --model film --tag C_rest_film
+--mods ecg,eda --norm rest --model both --jitter --tag C_rest_both_j
+--label selfreport --norm train --model base --tag E_train_base
+--label selfreport --norm rest --model base --tag E_rest_base
+--label selfreport --norm rest --model both --jitter --tag E_rest_both_j

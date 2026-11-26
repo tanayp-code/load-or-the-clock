@@ -1,0 +1,13 @@
+# Honest tuning of the transformer (2026-11-16): 6 configurations, selection by validation macro-F1 only; drift-only twins for the trust check
+--norm rest --model base --ft '' --seeds 0,1,2  --tag U_z_c0
+--norm rest --model base --ft '' --seeds 0,1,2 --drift_only  --tag U_z_c0_drift
+--norm rest --model base --ft '' --seeds 0,1,2 --aug lee --tag U_z_c1
+--norm rest --model base --ft '' --seeds 0,1,2 --drift_only --aug lee --tag U_z_c1_drift
+--norm rest --model base --ft '' --seeds 0,1,2 --drop 0.4 --wd 0.05 --tag U_z_c2
+--norm rest --model base --ft '' --seeds 0,1,2 --drift_only --drop 0.4 --wd 0.05 --tag U_z_c2_drift
+--norm rest --model base --ft '' --seeds 0,1,2 --d 32 --tag U_z_c3
+--norm rest --model base --ft '' --seeds 0,1,2 --drift_only --d 32 --tag U_z_c3_drift
+--norm rest --model base --ft '' --seeds 0,1,2 --d 128 --tag U_z_c4
+--norm rest --model base --ft '' --seeds 0,1,2 --drift_only --d 128 --tag U_z_c4_drift
+--norm rest --model base --ft '' --seeds 0,1,2 --epochs 24 --lr 5e-4 --tag U_z_c5
+--norm rest --model base --ft '' --seeds 0,1,2 --drift_only --epochs 24 --lr 5e-4 --tag U_z_c5_drift

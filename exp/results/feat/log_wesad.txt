@@ -1,0 +1,32 @@
+wesad: task (1401, 38) rest (225, 38) features in 1s; nan frac 0.000
+  loso    train     lr   acc  74.5 f1  65.5 floor  45.5 | 2s
+  loso    train     rf   acc  75.4 f1  62.7 floor  45.5 | 11s
+  loso    train     hgb  acc  72.3 f1  63.2 floor  45.5 | 24s
+  loso    rest      lr   acc  77.0 f1  67.5 floor  45.5 | 25s
+  loso    rest      rf   acc  80.7 f1  70.0 floor  45.5 | 34s
+  loso    rest      hgb  acc  77.8 f1  67.1 floor  45.5 | 45s
+  loso    restdiff  lr   acc  78.5 f1  71.1 floor  45.5 | 47s
+  loso    restdiff  rf   acc  79.1 f1  69.3 floor  45.5 | 57s
+  loso    restdiff  hgb  acc  77.1 f1  67.2 floor  45.5 | 73s
+  loso    session   lr   acc  84.6 f1  79.0 floor  45.5 | 74s
+  loso    session   rf   acc  85.9 f1  81.0 floor  45.5 | 83s
+  loso    session   hgb  acc  85.8 f1  80.1 floor  45.5 | 94s
+  loso    calm      lr   acc  80.9 f1  73.7 floor  45.5 | 95s
+  loso    calm      rf   acc  79.7 f1  71.6 floor  45.5 | 105s
+  loso    calm      hgb  acc  79.9 f1  69.3 floor  45.5 | 117s
+  window  train     lr   acc  85.2 f1  81.8 floor  45.5 | 117s
+  window  train     rf   acc  94.8 f1  93.7 floor  45.5 | 121s
+  window  train     hgb  acc  97.6 f1  97.1 floor  45.5 | 124s
+  lr rest vs train: +2.6 pp, improved 9/15, p=0.5935
+  lr restdiff vs train: +4.1 pp, improved 8/15, p=0.1579
+  lr session vs train: +10.1 pp, improved 12/15, p=0.0054
+  lr calm vs train: +6.5 pp, improved 10/15, p=0.1205
+  rf rest vs train: +5.3 pp, improved 11/15, p=0.1005
+  rf restdiff vs train: +3.7 pp, improved 10/15, p=0.1156
+  rf session vs train: +10.5 pp, improved 12/15, p=0.0125
+  rf calm vs train: +4.3 pp, improved 11/15, p=0.1981
+  hgb rest vs train: +5.5 pp, improved 9/15, p=0.2524
+  hgb restdiff vs train: +4.8 pp, improved 8/15, p=0.4326
+  hgb session vs train: +13.6 pp, improved 13/15, p=0.0084
+  hgb calm vs train: +7.6 pp, improved 8/15, p=0.2293
+total 125 s

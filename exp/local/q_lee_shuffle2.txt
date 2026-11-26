@@ -1,0 +1,3 @@
+# Repeat of q_lee_shuffle.txt with a second model seed and a second shuffle (robustness of the 88.8% result).
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport --norm train --split window --n_folds 10 --strat --seeds 1 --shuffle_blocks 1 --tag L_lee_self3_cv10_shuf1_s1
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --label selfreport --norm train --split window --n_folds 10 --strat --seeds 1 --tag L_lee_self3_cv10_seed1

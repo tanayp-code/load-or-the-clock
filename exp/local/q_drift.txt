@@ -1,0 +1,4 @@
+# Trust check T for our transformer (local RTX 3050, same config and seeds as L_train_base / L_rest_base):
+# trained only on rest windows labelled with the upcoming scenario's class, tested on held-out drivers' task windows.
+--norm train --model base --ft '' --drift_only --tag L_train_base_drift
+--norm rest --model base --ft '' --drift_only --tag L_rest_base_drift

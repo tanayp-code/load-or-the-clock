@@ -1,0 +1,5 @@
+# Clock-only (drift-only) twin of the Lee et al. 2026 re-implementation on CL-Drive objective load (2026-11-16):
+# same settings, data and seeds as K_obj_rest / K_obj_train (rac-k2, rac-k3), trained on rest breaks only and tested on
+# the held-out driver's drives, so that the clock share of the published architecture uses the same hardware.
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --model base --seeds 0,1,2 --label objective --norm rest --drift_only --tag K_obj_rest_drift
+--data cldrive_lee.npz --mods eeg,ecg,eda --arch lee --aux 0 --ls 0 --epochs 60 --bs 64 --sched plateau --aug lee --ft '' --model base --seeds 0,1,2 --label objective --norm train --drift_only --tag K_obj_train_drift

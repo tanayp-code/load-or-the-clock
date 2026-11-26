@@ -1,0 +1,3 @@
+# Transformer drift-only test on the LATE half of each rest (r_t >= 60 s), 3 seeds, Kaggle (2026-11-16)
+--norm rest --model base --ft '' --seeds 0,1,2 --drift_only --rest_min_t 60 --tag U_z_c0_drift_late
+--norm train --model base --ft '' --seeds 0,1,2 --drift_only --rest_min_t 60 --tag U_zero_c0_drift_late

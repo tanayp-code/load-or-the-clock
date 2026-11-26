@@ -1,0 +1,2 @@
+# 2026-11-16: transformer drift-only test on the late half of each rest (r_t >= 60 s), 3 seeds, local GPU (pairs with L_*_base_drift)
+--norm rest --model base --ft '' --drift_only --rest_min_t 60 --seeds 0,1,2 --tag L_rest_base_drift_late

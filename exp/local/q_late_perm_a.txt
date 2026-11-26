@@ -1,0 +1,21 @@
+# 2026-11-16: permutation null for the late-rest drift-only transformer, zero calibration (odd perms)
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 1 --seeds 0 --tag L_train_base_drift_late_p1
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 3 --seeds 0 --tag L_train_base_drift_late_p3
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 5 --seeds 0 --tag L_train_base_drift_late_p5
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 7 --seeds 0 --tag L_train_base_drift_late_p7
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 9 --seeds 0 --tag L_train_base_drift_late_p9
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 11 --seeds 0 --tag L_train_base_drift_late_p11
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 13 --seeds 0 --tag L_train_base_drift_late_p13
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 15 --seeds 0 --tag L_train_base_drift_late_p15
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 17 --seeds 0 --tag L_train_base_drift_late_p17
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 19 --seeds 0 --tag L_train_base_drift_late_p19
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 21 --seeds 0 --tag L_train_base_drift_late_p21
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 23 --seeds 0 --tag L_train_base_drift_late_p23
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 25 --seeds 0 --tag L_train_base_drift_late_p25
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 27 --seeds 0 --tag L_train_base_drift_late_p27
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 29 --seeds 0 --tag L_train_base_drift_late_p29
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 31 --seeds 0 --tag L_train_base_drift_late_p31
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 33 --seeds 0 --tag L_train_base_drift_late_p33
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 35 --seeds 0 --tag L_train_base_drift_late_p35
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 37 --seeds 0 --tag L_train_base_drift_late_p37
+--norm train --model base --ft '' --drift_only --rest_min_t 60 --perm_rest 39 --seeds 0 --tag L_train_base_drift_late_p39

@@ -1,0 +1,2 @@
+--norm train --model base --split block --ft '' --tag L_train_base_block
+--norm rest --model both --jitter --tag L_rest_both_j
